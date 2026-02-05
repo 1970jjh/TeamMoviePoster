@@ -43,7 +43,7 @@ const InputForm: React.FC<InputFormProps> = ({ formData, setFormData, onSubmit, 
     setFormData(prev => ({ ...prev, images: [] }));
   };
 
-  const inputBaseClass = `w-full border rounded-lg p-3 transition-all backdrop-blur-sm focus:outline-none focus:ring-2 focus:ring-purple-500 ${
+  const inputBaseClass = `w-full border rounded-xl p-4 text-base transition-all backdrop-blur-sm focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent ${
     isDarkMode
       ? 'bg-white/5 border-white/10 text-white placeholder-gray-500'
       : 'bg-white/50 border-gray-300 text-slate-900 placeholder-gray-400'
@@ -110,10 +110,10 @@ const InputForm: React.FC<InputFormProps> = ({ formData, setFormData, onSubmit, 
             <div
               onDrop={handleDrop}
               onDragOver={handleDragOver}
-              className={`border-2 border-dashed rounded-xl p-4 text-center transition-all cursor-pointer relative group
+              className={`border-2 border-dashed rounded-xl p-4 sm:p-4 text-center transition-all cursor-pointer relative group active:scale-[0.99]
                 ${isDarkMode
-                    ? 'border-white/20 hover:border-purple-500 hover:bg-white/5'
-                    : 'border-gray-300 hover:border-purple-500 hover:bg-purple-50'
+                    ? 'border-white/20 hover:border-purple-500 hover:bg-white/5 active:bg-white/10'
+                    : 'border-gray-300 hover:border-purple-500 hover:bg-purple-50 active:bg-purple-100'
                 }
               `}
             >
@@ -126,36 +126,35 @@ const InputForm: React.FC<InputFormProps> = ({ formData, setFormData, onSubmit, 
                 disabled={disabled}
               />
 
-              <div className="flex flex-col items-center justify-center py-4">
-                  <div className="text-3xl mb-2 opacity-50 group-hover:scale-110 transition-transform">🖼️</div>
-                  <p className={`font-medium text-sm ${isDarkMode ? 'text-gray-300' : 'text-gray-600'}`}>
-                    클릭하거나 사진을 이곳에 드래그하세요
+              <div className="flex flex-col items-center justify-center py-6 sm:py-4">
+                  <div className="text-4xl sm:text-3xl mb-3 sm:mb-2 opacity-50 group-hover:scale-110 transition-transform">📸</div>
+                  <p className={`font-semibold text-base sm:text-sm ${isDarkMode ? 'text-gray-300' : 'text-gray-600'}`}>
+                    탭하여 사진 선택
                   </p>
-                  <p className={`text-xs mt-1 ${isDarkMode ? 'text-gray-500' : 'text-gray-400'}`}>
-                    PNG, JPG, WEBP (여러 장 선택 가능)
+                  <p className={`text-sm sm:text-xs mt-1.5 sm:mt-1 ${isDarkMode ? 'text-gray-500' : 'text-gray-400'}`}>
+                    얼굴이 잘 보이는 사진 권장
                   </p>
               </div>
             </div>
 
             {/* Preview Grid */}
             {formData.images.length > 0 && (
-              <div className="grid grid-cols-3 sm:grid-cols-4 gap-2">
+              <div className="grid grid-cols-3 gap-2 sm:gap-2">
                 {formData.images.map((file, idx) => (
-                  <div key={idx} className="relative aspect-square rounded-lg overflow-hidden group border border-gray-200 dark:border-gray-700 shadow-sm">
+                  <div key={idx} className="relative aspect-square rounded-xl overflow-hidden group border-2 border-gray-200 dark:border-gray-700 shadow-md">
                     <img
                       src={URL.createObjectURL(file)}
                       alt={`preview-${idx}`}
                       className="w-full h-full object-cover"
                     />
-                    <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
-                      <button
-                        onClick={() => removeImage(idx)}
-                        className="bg-red-500 text-white rounded-full p-1.5 hover:bg-red-600 transition-colors transform hover:scale-110"
-                        title="사진 삭제"
-                      >
-                        <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M6 18L18 6M6 6l12 12"></path></svg>
-                      </button>
-                    </div>
+                    {/* Always visible delete button on mobile */}
+                    <button
+                      onClick={() => removeImage(idx)}
+                      className="absolute top-1.5 right-1.5 sm:top-2 sm:right-2 bg-red-500/90 text-white rounded-full p-2 sm:p-1.5 shadow-lg sm:opacity-0 sm:group-hover:opacity-100 transition-all active:scale-90 hover:bg-red-600"
+                      title="사진 삭제"
+                    >
+                      <svg className="w-4 h-4 sm:w-4 sm:h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M6 18L18 6M6 6l12 12"></path></svg>
+                    </button>
                   </div>
                 ))}
               </div>
@@ -166,31 +165,31 @@ const InputForm: React.FC<InputFormProps> = ({ formData, setFormData, onSubmit, 
       {/* Style Selection */}
       <div>
         <label className={labelClass}>포스터 스타일 선택 (총 20종)</label>
-        <div className="grid grid-cols-4 sm:grid-cols-5 gap-3 max-h-[300px] overflow-y-auto pr-2 custom-scrollbar">
+        <div className="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-5 gap-2 sm:gap-3 max-h-[280px] sm:max-h-[300px] overflow-y-auto pr-1 sm:pr-2 custom-scrollbar smooth-scroll">
           {MOVIE_STYLES.map((style) => (
             <button
               key={style.id}
               onClick={() => setFormData(prev => ({ ...prev, styleId: style.id }))}
               disabled={disabled}
               className={`
-                relative p-2 rounded-xl border transition-all duration-200 flex flex-col items-center justify-center gap-1 aspect-square
+                relative p-3 sm:p-2 rounded-xl border transition-all duration-200 flex flex-col items-center justify-center gap-1.5 sm:gap-1 aspect-square active:scale-95
                 ${formData.styleId === style.id
-                  ? 'bg-gradient-to-br border-transparent ring-2 ring-offset-1 ring-offset-transparent scale-105 shadow-lg'
+                  ? 'bg-gradient-to-br border-transparent ring-2 ring-offset-1 ring-offset-transparent scale-[1.02] sm:scale-105 shadow-lg'
                   : isDarkMode
-                    ? 'bg-white/5 border-white/10 hover:bg-white/10 hover:border-white/30'
-                    : 'bg-white border-gray-200 hover:bg-gray-50 hover:border-gray-300 shadow-sm'
+                    ? 'bg-white/5 border-white/10 hover:bg-white/10 hover:border-white/30 active:bg-white/15'
+                    : 'bg-white border-gray-200 hover:bg-gray-50 hover:border-gray-300 active:bg-gray-100 shadow-sm'
                 }
                 ${formData.styleId === style.id ? style.color + (isDarkMode ? ' ring-white' : ' ring-gray-400') : ''}
               `}
             >
-              <span className="text-2xl sm:text-3xl filter drop-shadow-md">{style.emoji}</span>
-              <span className={`text-[10px] font-medium text-center leading-tight break-keep ${
+              <span className="text-3xl sm:text-2xl md:text-3xl filter drop-shadow-md">{style.emoji}</span>
+              <span className={`text-xs sm:text-[10px] font-medium text-center leading-tight break-keep ${
                 formData.styleId === style.id ? 'text-white' : (isDarkMode ? 'text-gray-300' : 'text-gray-600')
               }`}>
                 {style.name}
               </span>
               {formData.styleId === style.id && (
-                <div className="absolute top-1 right-1 w-2 h-2 bg-white rounded-full animate-pulse" />
+                <div className="absolute top-1.5 right-1.5 sm:top-1 sm:right-1 w-2.5 h-2.5 sm:w-2 sm:h-2 bg-white rounded-full animate-pulse" />
               )}
             </button>
           ))}
@@ -202,24 +201,25 @@ const InputForm: React.FC<InputFormProps> = ({ formData, setFormData, onSubmit, 
         onClick={onSubmit}
         disabled={disabled || formData.images.length === 0 || !formData.teamName || !formData.styleId}
         className={`
-          w-full py-4 rounded-xl font-black text-lg tracking-widest uppercase transition-all duration-300 relative overflow-hidden group shadow-lg
+          w-full py-5 sm:py-4 rounded-2xl font-black text-lg sm:text-lg tracking-wide sm:tracking-widest uppercase transition-all duration-300 relative overflow-hidden group shadow-xl active:scale-[0.98]
           ${disabled || formData.images.length === 0 || !formData.teamName || !formData.styleId
             ? 'bg-gray-500/50 text-gray-400 cursor-not-allowed'
-            : 'bg-gradient-to-r from-blue-600 to-purple-600 text-white active:scale-[0.99] hover:brightness-110'}
+            : 'bg-gradient-to-r from-blue-600 via-purple-600 to-pink-600 text-white hover:brightness-110 hover:shadow-2xl'}
         `}
       >
-        <span className="relative z-10 flex items-center justify-center gap-2">
+        <span className="relative z-10 flex items-center justify-center gap-3 sm:gap-2">
           {isGenerating ? (
             <>
-              <svg className="animate-spin h-5 w-5 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+              <svg className="animate-spin h-6 w-6 sm:h-5 sm:w-5 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
                 <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
                 <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
               </svg>
-              생성 중...
+              <span>AI 생성 중...</span>
             </>
           ) : (
             <>
-              ✨ 팀 포스터 생성
+              <span className="text-xl">✨</span>
+              <span>팀 포스터 생성</span>
             </>
           )}
         </span>

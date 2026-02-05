@@ -58,9 +58,41 @@ export const generatePoster = async (
   const prompt = `You are a legendary Hollywood movie poster designer. Create an AUTHENTIC, CINEMATIC movie poster that looks like it cost $10 million to produce.
 
 ═══════════════════════════════════════
+⚠️ CRITICAL: FACE PRESERVATION RULES ⚠️
+═══════════════════════════════════════
+🚨 THIS IS THE MOST IMPORTANT REQUIREMENT - DO NOT IGNORE 🚨
+
+1. **EXACT FACIAL FEATURES PRESERVATION**
+   - You MUST preserve the EXACT facial features of EVERY person in the reference photos
+   - Copy their face shape, eye shape, nose, lips, jawline, and skin tone EXACTLY
+   - Do NOT generate generic or different faces - use the ACTUAL faces from the photos
+   - Each person must be RECOGNIZABLE as themselves in the final poster
+
+2. **FACIAL DETAIL REQUIREMENTS**
+   - Maintain the exact eye color, eyebrow shape, and facial proportions
+   - Keep any distinctive features: moles, dimples, freckles, facial hair
+   - Preserve the unique characteristics that make each person identifiable
+   - The faces should look like HIGH-QUALITY photos of the SAME people
+
+3. **WHAT TO CHANGE (Only These)**
+   - Hairstyles can be styled to match the movie genre
+   - Makeup and lighting can be enhanced cinematically
+   - Expressions can be made more dramatic
+   - Clothing/costumes should match the movie style
+   - Background and atmosphere should be cinematic
+
+4. **WHAT TO NEVER CHANGE**
+   - Bone structure and face shape
+   - Eye spacing and size
+   - Nose shape and size
+   - Mouth shape and lip fullness
+   - Skin tone and complexion
+   - Overall facial identity
+
+═══════════════════════════════════════
 📸 REFERENCE PHOTOS
 ═══════════════════════════════════════
-I'm providing ${imageFiles.length} photo(s) of real people. These are the team members who MUST appear as the MAIN CHARACTERS in the poster. Transform them into movie stars!
+I'm providing ${imageFiles.length} photo(s) of real people. These are the team members who MUST appear as the MAIN CHARACTERS in the poster. Their ACTUAL FACES must be clearly visible and recognizable!
 
 ═══════════════════════════════════════
 🎬 MOVIE INFORMATION
@@ -75,12 +107,13 @@ I'm providing ${imageFiles.length} photo(s) of real people. These are the team m
 🎨 POSTER DESIGN REQUIREMENTS
 ═══════════════════════════════════════
 
-1. **MAIN VISUAL (Most Important!)**
+1. **MAIN VISUAL (FACE PRESERVATION IS #1 PRIORITY!)**
    - The people from reference photos are the HEROES of this poster
-   - Transform them into "${style.name}" movie characters
-   - Epic poses, dramatic expressions, movie-star styling
+   - Their REAL FACES must be preserved exactly - this is NON-NEGOTIABLE
+   - Transform their styling (hair, makeup, costume) for "${style.name}" movie look
+   - Epic poses, dramatic expressions while keeping facial identity intact
    - Professional costume design matching the genre
-   - Cinematic lighting and atmosphere
+   - Cinematic lighting that enhances but doesn't alter their faces
 
 2. **TITLE TREATMENT**
    - "${details.teamName}" as the MAIN TITLE
@@ -113,7 +146,7 @@ I'm providing ${imageFiles.length} photo(s) of real people. These are the team m
 ═══════════════════════════════════════
 🎯 OUTPUT
 ═══════════════════════════════════════
-Generate ONE stunning, complete movie poster image that would make audiences want to buy tickets immediately!`;
+Generate ONE stunning, complete movie poster image where every person's REAL FACE is clearly preserved and recognizable. The faces must look like the actual people in the photos!`;
 
   try {
     // Gemini 3.0 Pro Image Preview (나노바나나 프로)
